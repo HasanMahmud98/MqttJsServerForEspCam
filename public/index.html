@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BDCOM ESP32-CAM Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>BDCOM Camera Monitoring</h1>
+        <p>MQTT Based Image Monitoring System</p>
+    </div>
+
+    <div class="connection">
+        <span id="brokerLed" class="led offline"></span>
+        <span id="brokerStatus">Broker Disconnected</span>
+    </div>
+</header>
+
+<main>
+
+    <!-- SYSTEM SUMMARY -->
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>MQTT Broker</h3>
+            <h2 id="mqttStatus">Offline</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Images</h3>
+            <h2 id="totalImages">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Last Received</h3>
+            <h2 id="lastReceived">--</h2>
+        </div>
+
+        <div class="card">
+            <h3>Connected Devices</h3>
+            <h2 id="deviceCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- LATEST IMAGE -->
+
+    <section class="panel">
+
+        <h2>Latest Received Image</h2>
+
+        <div class="latest-image">
+
+            <img id="latestImage"
+                 src=""
+                 alt="Waiting for camera image">
+
+            <div id="emptyMessage">
+                Waiting for ESP32-CAM image...
+            </div>
+
+        </div>
+
+        <div class="image-details">
+
+            <p>Device: <strong id="imageDevice">--</strong></p>
+
+            <p>Resolution: <strong id="imageResolution">--</strong></p>
+
+            <p>Size: <strong id="imageSize">--</strong></p>
+
+            <p>Received: <strong id="imageTime">--</strong></p>
+
+        </div>
+
+    </section>
+
+    <!-- DEVICE STATUS -->
+
+    <section class="panel">
+
+        <h2>Device Status</h2>
+
+        <div id="deviceList">
+            No camera connected.
+        </div>
+
+    </section>
+
+    <!-- IMAGE HISTORY -->
+
+    <section class="panel">
+
+        <h2>Image History</h2>
+
+        <div id="imageHistory" class="gallery"></div>
+
+    </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
